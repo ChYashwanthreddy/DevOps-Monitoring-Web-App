@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevOps Monitoring Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      📡 DevOps Monitoring Dashboard
+    </div>
+
+    <div class="actions">
+      <span class="last-check" id="lastCheck">Last Check: -</span>
+      <button onclick="refreshStatus()">🔄 Refresh Status</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="summary-card">
+      <h3>Total Services</h3>
+      <p id="totalServices">5</p>
+    </div>
+
+    <div class="summary-card up">
+      <h3>Services UP</h3>
+      <p id="servicesUp">-</p>
+    </div>
+
+    <div class="summary-card down">
+      <h3>Services DOWN</h3>
+      <p id="servicesDown">-</p>
+    </div>
+
+    <div class="summary-card">
+      <h3>Overall Uptime</h3>
+      <p id="uptime">-</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <h2>Service Health</h2>
+
+    <div class="grid">
+      <div class="service-card" id="svc-jenkins">
+        <div class="svc-title">🧩 Jenkins</div>
+        <div class="svc-status" id="jenkinsStatus">-</div>
+        <div class="svc-meta" id="jenkinsMeta">Port: 8080</div>
+      </div>
+
+      <div class="service-card" id="svc-sonarqube">
+        <div class="svc-title">🔍 SonarQube</div>
+        <div class="svc-status" id="sonarStatus">-</div>
+        <div class="svc-meta" id="sonarMeta">Port: 9000</div>
+      </div>
+
+      <div class="service-card" id="svc-grafana">
+        <div class="svc-title">📊 Grafana</div>
+        <div class="svc-status" id="grafanaStatus">-</div>
+        <div class="svc-meta" id="grafanaMeta">Port: 3000</div>
+      </div>
+
+      <div class="service-card" id="svc-prometheus">
+        <div class="svc-title">📈 Prometheus</div>
+        <div class="svc-status" id="promStatus">-</div>
+        <div class="svc-meta" id="promMeta">Port: 9090</div>
+      </div>
+
+      <div class="service-card" id="svc-apache">
+        <div class="svc-title">🌐 Apache Web</div>
+        <div class="svc-status" id="apacheStatus">-</div>
+        <div class="svc-meta" id="apacheMeta">Port: 80</div>
+      </div>
+    </div>
+
+    <div class="log">
+      <h3>Live Logs (Demo)</h3>
+      <pre id="logBox">Waiting for refresh...</pre>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 DevOps Monitoring | Static Dashboard Demo</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
